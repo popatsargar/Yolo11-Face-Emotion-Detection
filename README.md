@@ -1,69 +1,127 @@
 # 😊 YOLO11 Face Emotion Detection
 
-A web-based **Face Emotion Detection** application built using **YOLO11**, **Flask**, and **OpenCV**. The application runs in your browser, allowing users to perform real-time emotion detection using a webcam or analyze uploaded videos.
-
-> **Note:** The trained model files (`face.pt` and `best.onnx`) are **not included** in this repository due to their large size. Place the required model files in the project root before running the application.
+A **Face Emotion Detection** project built using **YOLO11**, **OpenCV**, and **Flask**. This project provides both a **desktop application** and a **browser-based web application** for detecting facial emotions from live webcam streams and uploaded videos using a custom-trained YOLO11 model.
 
 ---
 
-# ✨ Features
+## ✨ Features
 
-* 🌐 Browser-based interface using Flask
-* 📷 Real-time emotion detection from webcam
-* 📹 Upload videos for emotion analysis
-* 😊 Detect multiple facial emotions
-* 📊 Export detection results to Excel
-* 💾 Save processed videos with predictions
-* ⚡ Fast inference using YOLO11
+* 😊 Real-time face emotion detection
+* 🎥 Live webcam emotion recognition
+* 📂 Upload and analyze video files
+* 🌐 Browser-based web application using Flask
+* 💻 Standalone desktop application
+* ⚡ Fast inference with a custom YOLO11 model
+* 📊 Export detection results
+* 💾 Save processed output videos
+* 🖥️ Simple and user-friendly interface
 
 ---
 
-# 📁 Project Structure
+## 😊 Supported Emotions
+
+The model is trained to detect the following **7 facial emotions**:
+
+* 😄 Happy
+* 😢 Sad
+* 😠 Angry
+* 😨 Fear
+* 😲 Surprise
+* 😐 Neutral
+* 🤢 Disgust
+
+---
+
+## 📚 Dataset
+
+The model was trained using the **AffectNet YOLO Format** dataset available on Kaggle.
+
+**Dataset Link:**
+
+https://www.kaggle.com/datasets/fatihkgg/affectnet-yolo-format
+
+The original dataset contains the following emotion classes:
+
+* Angry
+* Contempt
+* Disgust
+* Fear
+* Happy
+* Neutral
+* Sad
+* Surprise
+
+For this project, the **Contempt** class was excluded, and the model was trained to recognize the following **7 emotions**:
+
+* Happy
+* Sad
+* Angry
+* Fear
+* Surprise
+* Neutral
+* Disgust
+
+---
+
+## 📁 Project Structure
 
 ```text
 Yolo11-Face-Emotion-Detection/
-│── app.py
-│── requirements.txt
+│── app.py                          # Desktop application
+│── web_app.py                      # Flask web application
+│── requirements.txt                # Python dependencies
 │── Face_Emotion_Detection_Yolo_11.ipynb
-│── static/
-│── templates/
-│── pages/
-│── LICENSE
-└── README.md
+│── templates/                      # HTML templates
+│── static/                         # CSS, JavaScript, Images
+│── uploads/                        # Uploaded videos
+│── outputs/                        # Processed videos
+│── README.md
+└── LICENSE
+```
 
-# Model files (Not included)
+---
+
+## ⚠️ Model Files
+
+The trained YOLO11 model files are **not included** in this repository due to GitHub's file size limitations.
+
+After downloading or training the model, place the required model file(s) inside the project directory and update the model path in the source code if necessary.
+
+Example:
+
+```text
 face.pt
 best.onnx
 ```
 
 ---
 
-# 🚀 Installation
+## 🚀 Installation
 
-## 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/popatsargar/Yolo11-Face-Emotion-Detection.git
 cd Yolo11-Face-Emotion-Detection
 ```
 
-## 2. Create a virtual environment (Optional)
+### 2. Create a Virtual Environment (Optional)
 
-### Windows
+**Windows**
 
 ```bash
 python -m venv venv
 venv\Scripts\activate
 ```
 
-### Linux/macOS
+**Linux/macOS**
 
 ```bash
 python3 -m venv venv
 source venv/bin/activate
 ```
 
-## 3. Install dependencies
+### 3. Install Required Packages
 
 ```bash
 pip install -r requirements.txt
@@ -71,80 +129,52 @@ pip install -r requirements.txt
 
 ---
 
-# 📥 Download the Model
+## ▶️ Running the Project
 
-The trained model files are **not included** in this repository.
+### 💻 Desktop Application
 
-Download or train the following files separately and place them in the project root:
-
-* `face.pt`
-* `best.onnx`
-
-Your project structure should look like:
-
-```text
-Yolo11-Face-Emotion-Detection/
-│── app.py
-│── face.pt
-│── best.onnx
-│── requirements.txt
-```
-
----
-
-# ▶️ Run the Application
-
-Start the Flask server:
+Run the desktop application using:
 
 ```bash
 python app.py
 ```
 
-Open your browser and navigate to:
+---
 
-```text
-http://127.0.0.1:5000
+### 🌐 Browser-Based Web Application
+
+Run the Flask web application:
+
+```bash
+python web_app.py
 ```
 
-The application provides:
+After the server starts, open your browser and navigate to:
 
-* Live webcam emotion detection
-* Video upload and processing
-* Emotion prediction results
-* Downloadable processed videos
-* Excel report generation
+```text
+http://127.0.0.1:5000/
+```
 
----
+The web application allows you to:
 
-# 🧠 Model
-
-This project uses a custom-trained **YOLO11** model for facial emotion recognition.
-
-Supported emotions may include:
-
-* Happy 😊
-* Sad 😢
-* Angry 😠
-* Surprise 😲
-* Fear 😨
-* Neutral 😐
-* Disgust 🤢
-
-*(Classes depend on the model you trained.)*
+* Upload videos for emotion detection
+* Perform real-time webcam emotion detection
+* View annotated detection results in your browser
+* Download processed videos (if enabled)
 
 ---
 
-# 📦 Requirements
+## 📦 Requirements
 
 * Python 3.10+
+* Ultralytics (YOLO11)
 * Flask
 * OpenCV
-* Ultralytics
 * NumPy
 * Pandas
 * OpenPyXL
 
-Install all dependencies with:
+Install all dependencies using:
 
 ```bash
 pip install -r requirements.txt
@@ -152,44 +182,62 @@ pip install -r requirements.txt
 
 ---
 
-# 📊 Output
+## 📊 Output
 
-The application can generate:
+The application generates:
 
-* Live emotion predictions
-* Processed video with annotations
-* Excel report of detections
-
----
-
-# 🌟 Future Improvements
-
-* User authentication
-* Cloud deployment
-* Mobile-friendly interface
-* Real-time analytics dashboard
-* Improved tracking across video frames
+* ✅ Face detection with bounding boxes
+* ✅ Emotion prediction labels
+* ✅ Processed output videos
+* ✅ Detection reports (if enabled)
 
 ---
 
-# 🤝 Contributing
+## 🎯 Applications
 
-Contributions, suggestions, and bug reports are welcome.
+* Human-Computer Interaction (HCI)
+* Smart Surveillance Systems
+* Driver Monitoring Systems
+* Healthcare and Patient Monitoring
+* Classroom Attention Analysis
+* Customer Experience Analytics
+* Affective Computing Research
+
+---
+
+## 🔮 Future Improvements
+
+* Support for image uploads
+* Face tracking across video frames
+* Emotion analytics dashboard
+* REST API integration
+* Docker deployment
+* Mobile application support
+* Improved model accuracy
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome!
+
+If you'd like to improve this project:
 
 1. Fork the repository.
-2. Create a feature branch.
+2. Create a new feature branch.
 3. Commit your changes.
-4. Open a Pull Request.
+4. Push your branch.
+5. Open a Pull Request.
 
 ---
 
-# 📄 License
+## 📄 License
 
-This project is licensed under the MIT License.
+This project is licensed under the **MIT License**. See the `LICENSE` file for more details.
 
 ---
 
-# 👨‍💻 Author
+## 👨‍💻 Author
 
 **Popat Sargar**
 
@@ -199,4 +247,4 @@ GitHub: https://github.com/popatsargar
 
 ## ⭐ Support
 
-If you found this project helpful, consider giving it a ⭐ on GitHub!
+If you found this project useful, please consider giving it a **⭐ Star** on GitHub. It helps others discover the project and supports future development.
