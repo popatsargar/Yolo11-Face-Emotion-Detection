@@ -1,0 +1,169 @@
+{% extends "base.html" %} {% block title %}Detect - Face Emotion Detection{%
+endblock %} {% block content %}
+<section class="detect-section">
+  <div class="container">
+    <h1 class="page-title">Emotion Detection</h1>
+    <p class="page-subtitle">Choose your detection method below</p>
+
+    <div class="detection-modes">
+      <div class="mode-card" id="liveMode">
+        <div class="mode-icon">
+          <i class="fas fa-camera"></i>
+        </div>
+        <h3>Live Detection</h3>
+        <p>Use your webcam for real-time emotion detection</p>
+        <button class="btn btn-primary" onclick="startLiveDetection()">
+          <i class="fas fa-play"></i> Start Live
+        </button>
+      </div>
+
+      <div class="mode-card" id="uploadMode">
+        <div class="mode-icon">
+          <i class="fas fa-upload"></i>
+        </div>
+        <h3>Upload Video</h3>
+        <p>Process a video file for emotion analysis</p>
+        <label for="videoFile" class="btn btn-primary">
+          <i class="fas fa-folder-open"></i> Browse File
+        </label>
+        <input
+          type="file"
+          id="videoFile"
+          accept="video/*"
+          style="display: none"
+          onchange="handleFileSelect(event)"
+        />
+      </div>
+    </div>
+
+    <!-- Live Detection Container -->
+    <div id="liveContainer" class="detection-container" style="display: none">
+      <div class="video-wrapper">
+        <h3><i class="fas fa-video"></i> Live Webcam Feed</h3>
+        <div class="video-frame">
+          <img id="videoFeed" src="" alt="Video Feed" />
+        </div>
+        <div class="controls">
+          <button class="btn btn-danger" onclick="stopLiveDetection()">
+            <i class="fas fa-stop"></i> Stop Detection
+          </button>
+        </div>
+        <div class="info-box">
+          <i class="fas fa-info-circle"></i>
+          <p>
+            Emotions are being detected in real-time. Results will be
+            automatically saved when you stop.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upload Processing Container -->
+    <div id="uploadContainer" class="detection-container" style="display: none">
+      <div class="upload-wrapper">
+        <h3><i class="fas fa-file-video"></i> Processing Video</h3>
+        <div class="file-info">
+          <p><strong>File:</strong> <span id="fileName"></span></p>
+          <p><strong>Size:</strong> <span id="fileSize"></span></p>
+        </div>
+        <div class="progress-container">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <p class="progress-text" id="progressText">
+            Processing... Please wait
+          </p>
+        </div>
+        <div class="loading-animation">
+          <div class="spinner"></div>
+          <p>Analyzing emotions in your video...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Container -->
+    <div
+      id="resultsContainer"
+      class="detection-container"
+      style="display: none"
+    >
+      <div class="results-wrapper">
+        <div class="success-icon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h3>Processing Complete!</h3>
+        <div class="results-grid">
+          <div class="result-card">
+            <i class="fas fa-film"></i>
+            <strong id="totalFrames">0</strong>
+            <span>Total Frames</span>
+          </div>
+          <div class="result-card">
+            <i class="fas fa-bullseye"></i>
+            <strong id="totalDetections">0</strong>
+            <span>Detections</span>
+          </div>
+          <div class="result-card">
+            <i class="fas fa-smile"></i>
+            <strong id="uniqueEmotions">0</strong>
+            <span>Unique Emotions</span>
+          </div>
+        </div>
+        <div class="emotions-detected" id="emotionsDetected"></div>
+        <div class="output-info">
+          <h4><i class="fas fa-folder-open"></i> Files Saved To:</h4>
+          <p class="output-path">C:\face_detect_output</p>
+          <div class="output-files">
+            <p><i class="fas fa-video"></i> Processed video with annotations</p>
+            <p>
+              <i class="fas fa-file-excel"></i> Detailed Excel report with
+              statistics
+            </p>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="resetDetection()">
+          <i class="fas fa-redo"></i> Detect Another
+        </button>
+      </div>
+    </div>
+
+    <div class="output-location-info">
+      <i class="fas fa-info-circle"></i>
+      <div>
+        <strong>Auto-Save Location</strong>
+        <p>
+          All processed videos and reports are automatically saved to
+          <code>C:\face_detect_output</code>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %} {% block scripts %}
+<script src="{{ url_for('static', filename='js/detect.js') }}"></script>
+
+<!-- Save Live Results Modal -->
+<div id="saveModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:9999; align-items:center; justify-content:center;">
+  <div style="background:var(--card-bg, #1e1e2e); border:1px solid var(--primary-color, #6366f1); border-radius:16px; padding:2rem; max-width:520px; width:90%; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.5);">
+    <div style="font-size:3rem; margin-bottom:1rem;">&#128190;</div>
+    <h3 style="color:var(--text-primary, #fff); margin-bottom:0.5rem;">Save Session Data?</h3>
+    <p style="color:var(--text-secondary, #aaa); margin-bottom:1.5rem;">Your live detection session has ended. Would you like to save the results to an Excel file?</p>
+
+    <!-- Session Stats -->
+    <div id="modalStats" style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.75rem; margin-bottom:1.5rem;"></div>
+
+    <!-- Emotions breakdown -->
+    <div id="modalEmotions" style="margin-bottom:1.5rem;"></div>
+
+    <div style="display:flex; gap:1rem; justify-content:center;">
+      <button class="btn btn-primary" onclick="saveLiveResults()" id="saveBtn">
+        <i class="fas fa-file-excel"></i> Yes, Save to Excel
+      </button>
+      <button class="btn btn-danger" onclick="discardLiveResults()">
+        <i class="fas fa-trash"></i> No, Discard
+      </button>
+    </div>
+    <p id="saveStatus" style="margin-top:1rem; color:var(--text-secondary,#aaa); font-size:0.9rem;"></p>
+  </div>
+</div>
+{% endblock %}

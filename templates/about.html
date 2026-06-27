@@ -1,0 +1,220 @@
+{% extends "base.html" %} {% block title %}About - Face Emotion Detection{%
+endblock %} {% block content %}
+<section class="about-section">
+  <div class="container">
+    <h1 class="page-title">About EmotiDetect</h1>
+    <p class="page-subtitle">
+      Advanced AI-powered face emotion detection system
+    </p>
+
+    <div class="about-content">
+      <div class="about-card">
+        <div class="about-icon">
+          <i class="fas fa-lightbulb"></i>
+        </div>
+        <h3>What is EmotiDetect?</h3>
+        <p>
+          EmotiDetect is a cutting-edge web application that uses
+          state-of-the-art YOLO11 (You Only Look Once) deep learning technology
+          to detect and analyze facial emotions in real-time. Whether you're
+          processing live webcam feeds or uploaded video files, our system
+          provides accurate emotion recognition with detailed analytics.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <div class="about-icon">
+          <i class="fas fa-cogs"></i>
+        </div>
+        <h3>How It Works</h3>
+        <ol class="steps-list">
+          <li>
+            <strong>Input Selection:</strong> Choose between live webcam
+            detection or upload a video file
+          </li>
+          <li>
+            <strong>Face Detection:</strong> Our YOLO11 model identifies faces
+            in each frame
+          </li>
+          <li>
+            <strong>Emotion Analysis:</strong> Advanced neural networks classify
+            facial expressions into emotions
+          </li>
+          <li>
+            <strong>Results Generation:</strong> Comprehensive reports with
+            timestamps and confidence scores
+          </li>
+          <li>
+            <strong>Auto-Save:</strong> All results automatically saved to
+            C:\face_detect_output
+          </li>
+        </ol>
+      </div>
+
+      <div class="about-card">
+        <div class="about-icon">
+          <i class="fas fa-brain"></i>
+        </div>
+        <h3>Technology Stack</h3>
+        <div class="tech-grid">
+          <div class="tech-item">
+            <i class="fas fa-robot"></i>
+            <strong>YOLO11</strong>
+            <p>Latest object detection model</p>
+          </div>
+          <div class="tech-item">
+            <i class="fab fa-python"></i>
+            <strong>Python</strong>
+            <p>Backend processing</p>
+          </div>
+          <div class="tech-item">
+            <i class="fas fa-server"></i>
+            <strong>Flask</strong>
+            <p>Web framework</p>
+          </div>
+          <div class="tech-item">
+            <i class="fas fa-eye"></i>
+            <strong>OpenCV</strong>
+            <p>Computer vision</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-card">
+        <div class="about-icon">
+          <i class="fas fa-smile-beam"></i>
+        </div>
+        <h3>Supported Emotions</h3>
+        <div class="emotions-list">
+          <div class="emotion-item">
+            <span class="emotion-emoji">😊</span>
+            <div>
+              <strong>Happy</strong>
+              <p>Smiling, joy, contentment</p>
+            </div>
+          </div>
+          <div class="emotion-item">
+            <span class="emotion-emoji">😢</span>
+            <div>
+              <strong>Sad</strong>
+              <p>Sorrow, grief, melancholy</p>
+            </div>
+          </div>
+          <div class="emotion-item">
+            <span class="emotion-emoji">😠</span>
+            <div>
+              <strong>Angry</strong>
+              <p>Rage, frustration, annoyance</p>
+            </div>
+          </div>
+          <div class="emotion-item">
+            <span class="emotion-emoji">😨</span>
+            <div>
+              <strong>Fear</strong>
+              <p>Anxiety, worry, terror</p>
+            </div>
+          </div>
+          <div class="emotion-item">
+            <span class="emotion-emoji">😮</span>
+            <div>
+              <strong>Surprise</strong>
+              <p>Astonishment, amazement, shock</p>
+            </div>
+          </div>
+          <div class="emotion-item">
+            <span class="emotion-emoji">😐</span>
+            <div>
+              <strong>Neutral</strong>
+              <p>Calm, composed, no emotion</p>
+            </div>
+          </div>
+          <div class="emotion-item">
+            <span class="emotion-emoji">🤢</span>
+            <div>
+              <strong>Disgust</strong>
+              <p>Revulsion, distaste, aversion</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-card">
+        <div class="about-icon">
+          <i class="fas fa-rocket"></i>
+        </div>
+        <h3>Use Cases</h3>
+        <ul class="use-cases-list">
+          <li>
+            <i class="fas fa-check"></i> Customer sentiment analysis in retail
+          </li>
+          <li>
+            <i class="fas fa-check"></i> Online education engagement monitoring
+          </li>
+          <li>
+            <i class="fas fa-check"></i> Mental health and wellness applications
+          </li>
+          <li>
+            <i class="fas fa-check"></i> Video content analysis and moderation
+          </li>
+          <li>
+            <i class="fas fa-check"></i> Human-computer interaction research
+          </li>
+          <li>
+            <i class="fas fa-check"></i> Security and surveillance systems
+          </li>
+          <li>
+            <i class="fas fa-check"></i> Marketing and advertising analytics
+          </li>
+        </ul>
+      </div>
+
+      <div class="about-card">
+        <div class="about-icon">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <h3>Features & Benefits</h3>
+        <div class="features-list">
+          <div class="feature-benefit">
+            <i class="fas fa-bolt text-primary"></i>
+            <div>
+              <strong>Real-Time Processing</strong>
+              <p>Instant emotion detection with minimal latency</p>
+            </div>
+          </div>
+          <div class="feature-benefit">
+            <i class="fas fa-chart-bar text-success"></i>
+            <div>
+              <strong>Detailed Analytics</strong>
+              <p>Comprehensive Excel reports with statistics</p>
+            </div>
+          </div>
+          <div class="feature-benefit">
+            <i class="fas fa-save text-info"></i>
+            <div>
+              <strong>Auto-Save System</strong>
+              <p>No manual path selection - automatic organization</p>
+            </div>
+          </div>
+          <div class="feature-benefit">
+            <i class="fas fa-user-friendly text-warning"></i>
+            <div>
+              <strong>User-Friendly Interface</strong>
+              <p>Intuitive design for easy navigation</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <h3>Ready to Start Detecting?</h3>
+      <p>
+        Try our emotion detection system now and see the power of AI in action
+      </p>
+      <a href="{{ url_for('detect') }}" class="btn btn-primary btn-large">
+        <i class="fas fa-play-circle"></i> Start Detection
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

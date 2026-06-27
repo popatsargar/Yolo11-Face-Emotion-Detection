@@ -1,0 +1,180 @@
+{% extends "base.html" %} {% block title %}Home - Face Emotion Detection{%
+endblock %} {% block content %}
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1 class="hero-title">
+        <span class="gradient-text">AI-Powered</span>
+        <br />Face Emotion Detection
+      </h1>
+      <p class="hero-description">
+        Detect and analyze facial emotions in real-time using advanced YOLO11
+        technology. Process videos or use live webcam detection with instant
+        results.
+      </p>
+      <div class="hero-buttons">
+        <a href="{{ url_for('detect') }}" class="btn btn-primary">
+          <i class="fas fa-play-circle"></i> Start Detection
+        </a>
+        <a href="{{ url_for('about') }}" class="btn btn-secondary">
+          <i class="fas fa-info-circle"></i> Learn More
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <i class="fas fa-bolt"></i>
+          <div>
+            <strong>Real-Time</strong>
+            <span>Processing</span>
+          </div>
+        </div>
+        <div class="stat">
+          <i class="fas fa-chart-line"></i>
+          <div>
+            <strong>High Accuracy</strong>
+            <span>Detection</span>
+          </div>
+        </div>
+        <div class="stat">
+          <i class="fas fa-save"></i>
+          <div>
+            <strong>Auto-Save</strong>
+            <span>Results</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="emoji-grid">
+        <div class="emoji-card">😊</div>
+        <div class="emoji-card">😢</div>
+        <div class="emoji-card">😠</div>
+        <div class="emoji-card">😨</div>
+        <div class="emoji-card">😮</div>
+        <div class="emoji-card">😐</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <h2 class="section-title">Key Features</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-video"></i>
+        </div>
+        <h3>Live Detection</h3>
+        <p>
+          Real-time emotion detection using your webcam with instant visual
+          feedback and analysis.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-file-video"></i>
+        </div>
+        <h3>Video Upload</h3>
+        <p>
+          Upload and process video files to detect emotions with detailed
+          frame-by-frame analysis.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-brain"></i>
+        </div>
+        <h3>YOLO11 Powered</h3>
+        <p>
+          Utilizes state-of-the-art YOLO11 deep learning model for accurate
+          emotion recognition.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-chart-bar"></i>
+        </div>
+        <h3>Detailed Reports</h3>
+        <p>
+          Get comprehensive Excel reports with statistics, confidence scores,
+          and timestamps.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-folder-open"></i>
+        </div>
+        <h3>Auto-Save Results</h3>
+        <p>
+          All processed videos and reports automatically saved to
+          C:\face_detect_output.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-tachometer-alt"></i>
+        </div>
+        <h3>Fast Processing</h3>
+        <p>
+          Optimized for speed with efficient processing and minimal latency.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="emotions-section">
+  <div class="container">
+    <h2 class="section-title">Detectable Emotions</h2>
+    <p class="section-subtitle">
+      Our AI can accurately identify these facial emotions
+    </p>
+    <div class="emotions-grid">
+      <div class="emotion-card">
+        <span class="emotion-emoji">😊</span>
+        <h4>Happy</h4>
+      </div>
+      <div class="emotion-card">
+        <span class="emotion-emoji">😢</span>
+        <h4>Sad</h4>
+      </div>
+      <div class="emotion-card">
+        <span class="emotion-emoji">😠</span>
+        <h4>Angry</h4>
+      </div>
+      <div class="emotion-card">
+        <span class="emotion-emoji">😨</span>
+        <h4>Fear</h4>
+      </div>
+      <div class="emotion-card">
+        <span class="emotion-emoji">😮</span>
+        <h4>Surprise</h4>
+      </div>
+      <div class="emotion-card">
+        <span class="emotion-emoji">😐</span>
+        <h4>Neutral</h4>
+      </div>
+      <div class="emotion-card">
+        <span class="emotion-emoji">🤢</span>
+        <h4>Disgust</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-content">
+      <h2>Ready to Detect Emotions?</h2>
+      <p>
+        Start analyzing facial emotions right now with our powerful detection
+        system
+      </p>
+      <a href="{{ url_for('detect') }}" class="btn btn-large">
+        <i class="fas fa-rocket"></i> Get Started
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}
